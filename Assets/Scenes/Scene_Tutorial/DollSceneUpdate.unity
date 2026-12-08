@@ -1310,6 +1310,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1001 &170600469
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3852,6 +3853,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!4 &359126104 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2159860560664971598, guid: 44b336e127002024fa0a78226473b61d, type: 3}
@@ -5040,6 +5042,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!65 &438602245
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7553,6 +7556,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1 &611734951
 GameObject:
   m_ObjectHideFlags: 0
@@ -7725,6 +7729,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1 &627432027
 GameObject:
   m_ObjectHideFlags: 0
@@ -9762,6 +9767,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!114 &782219244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11408,6 +11414,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!114 &958948379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12238,7 +12245,8 @@ MonoBehaviour:
   numberLockCanvas: {fileID: 2096318107}
   playerCanvas: {fileID: 446651220}
   modeLightObject: {fileID: 383429601}
-  extraModeObjects: []
+  extraModeObjects:
+  - {fileID: 207761298}
   isActive: 0
 --- !u!114 &1013784061
 MonoBehaviour:
@@ -13275,18 +13283,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 207761298}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
   UnFixed:
     m_PersistentCalls:
       m_Calls:
@@ -13306,18 +13302,6 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: Scene_UI_Manager, Assembly-CSharp
         m_MethodName: LockPointer
         m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 207761298}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -13364,6 +13348,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!54 &1056492239
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -15110,11 +15095,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3760827721061636039, guid: 526a940d1a22940d99731f8a511201de, type: 3}
   m_PrefabInstance: {fileID: 1200681768}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1200681773 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7727151380464178553, guid: 526a940d1a22940d99731f8a511201de, type: 3}
-  m_PrefabInstance: {fileID: 1200681768}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1204102147
 GameObject:
   m_ObjectHideFlags: 0
@@ -16132,6 +16112,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!114 &1260892021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16528,6 +16509,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!65 &1291306863
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16796,6 +16778,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!65 &1308075560
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17834,7 +17817,7 @@ Transform:
   m_GameObject: {fileID: 1380763097}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -4.83, y: -2.92, z: 5.02}
+  m_LocalPosition: {x: -4.83, y: -2.92, z: 6.78}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19865,6 +19848,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1 &1530761440
 GameObject:
   m_ObjectHideFlags: 0
@@ -21797,6 +21781,7 @@ MonoBehaviour:
           m_StringArgument: Off
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
   max_page: 3
   material: {fileID: 1757553790}
   audio_player: {fileID: 1757553793}
@@ -22445,6 +22430,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!114 &1794386160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24058,6 +24044,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1001 &1933357963
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25213,6 +25200,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1001 &2031252438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25420,6 +25408,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1 &2036124898 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3509b37097e9eb9488ce46c1ef23eb5e, type: 3}
@@ -25630,7 +25619,7 @@ PrefabInstance:
     - target: {fileID: 4259074310291933702, guid: 084b84339060c4125a3e249b41f935ef, type: 3}
       propertyPath: fallbackBadge
       value: 
-      objectReference: {fileID: 1200681773}
+      objectReference: {fileID: 0}
     - target: {fileID: 4259074310291933702, guid: 084b84339060c4125a3e249b41f935ef, type: 3}
       propertyPath: numberLockMode
       value: 
@@ -25710,7 +25699,7 @@ Transform:
   m_GameObject: {fileID: 2040996232}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 2.53, y: -2.67, z: 4.38}
+  m_LocalPosition: {x: 4.471, y: -2.87, z: 4.38}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -28114,6 +28103,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!23 &4627385905824088196
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28919,6 +28909,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!114 &8954203376791673413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29176,6 +29167,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isInteractable: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
