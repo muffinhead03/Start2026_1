@@ -332,6 +332,7 @@ GameObject:
   - component: {fileID: 134627714}
   - component: {fileID: 134627716}
   - component: {fileID: 134627715}
+  - component: {fileID: 164081751086746837}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -671,6 +672,7 @@ GameObject:
   - component: {fileID: 159198991}
   - component: {fileID: 159198993}
   - component: {fileID: 159198992}
+  - component: {fileID: 889690373191682250}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1570,8 +1572,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d641af2957ca554fa7c22d9a74d6a58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartingScene
-  tutorialSceneName: DollSceneUpdate
-  defaultSceneNumber: 1
+  IntroScene: Intro
   introScreen: {fileID: 1721645119}
   introDuration: 2
   introTargetScale: 1.3
@@ -1731,7 +1732,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: 64453ad28c662784b971bd5fc140a407, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 6645920a67f255842ba6835906f02e5c, type: 3}
+  m_Resource: {fileID: 8300000, guid: b4219509f17fa304ab77eca58350894a, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -2239,6 +2240,7 @@ GameObject:
   - component: {fileID: 1341101412}
   - component: {fileID: 1341101414}
   - component: {fileID: 1341101413}
+  - component: {fileID: 899570570584194291}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3374,6 +3376,7 @@ GameObject:
   - component: {fileID: 2146242522}
   - component: {fileID: 2146242524}
   - component: {fileID: 2146242523}
+  - component: {fileID: 268515175080515020}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3500,6 +3503,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146242521}
   m_CullTransparentMesh: 1
+--- !u!114 &164081751086746837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134627713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d705ed0d03a576b4f8d877848159995a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: Title_Continue
+  koreanFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
+  japaneseFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
 --- !u!114 &171971929407234199 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7595045572931154745, guid: e6b5533ea6a0db8499a7e86371f66a55, type: 3}
@@ -3511,6 +3529,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!114 &268515175080515020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146242521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d705ed0d03a576b4f8d877848159995a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: Title_Exit
+  koreanFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
+  japaneseFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
 --- !u!33 &558849371520919007
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -3519,6 +3552,36 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4261924442869543104}
   m_Mesh: {fileID: -629719859055844128, guid: 0153f1fe7f42a7746ab1766eb9989be4, type: 3}
+--- !u!114 &889690373191682250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159198990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d705ed0d03a576b4f8d877848159995a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: Title_Start
+  koreanFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
+  japaneseFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
+--- !u!114 &899570570584194291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341101411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d705ed0d03a576b4f8d877848159995a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: Title_Setting
+  koreanFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
+  japaneseFont: {fileID: 11400000, guid: 5d861eabd2436614baa68acfd511a1f9, type: 2}
 --- !u!1 &1292982173571397090 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7050778439412147001, guid: e6b5533ea6a0db8499a7e86371f66a55, type: 3}
