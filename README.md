@@ -40,7 +40,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 ## Story
 
-### 📦 "절대 열지 마시오. 당신이라면 이 상자를 여시겠습니까?"
+### 📦 "당신이라면 이 상자를 여시겠습니까?"
 당신은 작은 골동품 상점을 운영하고 있습니다.<br/>
 오픈 준비를 마친 어느 날, 한 손님이 오래된 상자 하나를 팔러 찾아옵니다.<br/>
 경매에서 비싸게 구했다는 묵직한 상자, 그리고 그 위에 새겨진 단 하나의 경고.<br/>
@@ -112,10 +112,16 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 <div align="center">
 
-| 게임 플레이 | AI 힌트 UI | 방 내부 |
-|:-----------:|:----------:|:--------------:|
-| ![gameplay](images/dollScene_play.png) | ![hint_ui](images/HintAI_UI.png) | ![room](images/Organ_Play.png) |
-| 1인칭으로 방을 탐색하며 단서를 수집합니다. | 무전기를 열면 남은 힌트 횟수와 함께 힌트를 요청할 수 있습니다. | 주인을 잃은 물건들로 가득한 방에서 퍼즐을 풉니다. |
+<img src="images/HintAI_UI.png" alt="AI 힌트 UI: 무전기로 힌트를 요청한 화면" width="820"/>
+
+**AI 힌트 UI** · 무전기를 열면 남은 횟수(9/10)와 함께, 플레이어의 현재 상황에 맞춘 힌트가 출력됩니다.
+
+<br/>
+
+| 인형 방 | 와인 방 | 오르간 방 |
+|:---:|:---:|:---:|
+| <img src="images/dollScene_play.png" alt="인형 방" width="270"/> | <img src="images/Wine_Play.png" alt="와인 방" width="270"/> | <img src="images/Organ_Play.png" alt="오르간 방" width="270"/> |
+| 주인을 잃은 장난감들이 흩어진 방 | 와인병이 늘어선 오래된 바 | 계단 사이에 홀로 놓인 낡은 오르간 |
 
 </div>
 
