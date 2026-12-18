@@ -13,7 +13,6 @@
 [![Steam](https://img.shields.io/badge/Steam_상점_페이지-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/4868630/)
 [![데모 영상](https://img.shields.io/badge/▶_데모_영상-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=JZrWJRSucn8)
 [![시연 가이드](https://img.shields.io/badge/🎮_시연_가이드-24292E?style=for-the-badge)](Self_demo.md)
-[![AI 투명성 리포트](https://img.shields.io/badge/🤖_AI_투명성_리포트-6A0DAD?style=for-the-badge)](AI_TRANSPARENCY.md)
 
 <br/>
 
@@ -35,6 +34,28 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 | 🎮 게임 | Unity 6 · URP — 인트로 → 인형 방 → 와인 방 → 오르간 방 → 아웃트로, 한국어 · 영어 · 일본어 지원 |
 | 🤖 AI 힌트 시스템 | Gemma 3 4B를 LLMUnity(llama.cpp)로 게임 안에서 직접 구동 — 플레이어 상태 기반 5단계 적응형 힌트 |
 | 📦 오픈소스 패키지 | 인벤토리 · 방탈출 퍼즐 · AI 힌트 시스템을 Unity 패키지(UPM)로 분리해 공개 |
+
+<br/>
+
+## Release
+
+<div align="center">
+
+<a href="https://store.steampowered.com/app/4868630/"><img src="https://cdn.akamai.steamstatic.com/steam/apps/4868630/header.jpg" alt="Do Not Open The Box Steam" width="560"/></a>
+
+### 🎉 2026.12.10 Steam 정식 출시
+
+</div>
+
+캡스톤 프로젝트로 시작해 실제 상용 플랫폼인 Steam에 정식 출시까지 마쳤습니다. 기획부터 Steamworks 심사, 빌드 업로드, 출시까지 팀이 직접 진행했습니다.
+
+| 항목 | 내용 |
+|------|------|
+| 🗓 출시일 | 2026년 12월 10일 |
+| 💻 플랫폼 | Windows · macOS 동시 출시 |
+| 🌐 지원 언어 | 한국어 · English · 日本語 |
+| 🤖 AI | 게임에 LLM 내장 — 오프라인 플레이 가능, 출시 후 AI 운영 비용 0원 |
+| 📜 라이선스 고지 | Gemma 이용 약관 준수 ("Built with Gemma"), 서드파티 라이선스 빌드 동봉 |
 
 <br/>
 
@@ -196,6 +217,18 @@ flowchart LR
 
 <br/>
 
+## Engineering Highlights
+
+| 주제 | 내용 |
+|------|------|
+| 🧠 소형 LLM으로 상용 품질 내기 | 4B 모델은 지시를 여러 개 주면 일부를 빠뜨리는 경향이 있어, 판단은 코드에 맡기고 LLM에는 "하나의 명확한 지시"만 전달하도록 설계했습니다. 정답 정보는 LLM에 넘기지 않아 스포일러를 원천 차단했습니다. |
+| ⚡ 체감 대기 시간 줄이기 | 로딩 씬에서 모델을 미리 워밍업하고, 토큰 스트리밍으로 첫 글자부터 바로 출력합니다. 관찰 문장을 타이핑하는 동안 LLM 요청을 먼저 보내 대기 시간을 가렸습니다. (Apple Silicon 기준 힌트 1회 약 2\~3초) |
+| 🛟 어떤 PC에서도 멈추지 않기 | 베타 테스트에서 일부 PC가 모델 로딩에서 멈추는 문제를 발견해, LLM 로드 실패 · 타임아웃 시 게임은 계속 진행되고 힌트만 고정 문구로 바뀌는 폴백 구조를 만들었습니다. |
+| 🔧 Gemma 4 이식 실험 | 차세대 모델 적용을 위해 LLMUnity의 네이티브 백엔드인 LlamaLib을 포크해 Gemma 4를 이식하고, Windows 크래시 버그 4건을 직접 수정했습니다. ([png401/LlamaLib `v0.2.0-gemma4`](https://github.com/png401/LlamaLib/releases/tag/v0.2.0-gemma4)) |
+| 🌐 다국어 힌트 | 게임 전체 로컬라이제이션 키 시스템에 힌트 시스템을 연결해, 고정 문구와 LLM 응답 언어가 게임 언어 설정을 그대로 따릅니다. |
+
+<br/>
+
 ## Tech Stack
 
 | 영역 | 사용 기술 |
@@ -238,6 +271,20 @@ flowchart LR
 
 <br/>
 
+## Journey
+
+| 시기 | 마일스톤 |
+|------|---------|
+| 2026.03 | 기획 · 타깃 유저 설문 조사 |
+| 2026.09 | 한이음 드림업 ICT 공모전 개발보고서 · 제작설계서 제출 |
+| 2026.09 | Ollama → LLMUnity 전환, 게임 내장형 LLM 구조 완성 · 베타 테스트 |
+| 2026.10 | 캡스톤 중간 발표 · 와인 방 퍼즐 재설계 |
+| 2026.11 | 캡스톤 포스터 발표 · 한/영/일 로컬라이제이션 · Steam 상점 페이지 공개 |
+| 2026.12.03 | 캡스톤 졸업 발표회 |
+| **2026.12.10** | **🎉 Steam 정식 출시** |
+
+<br/>
+
 ## Play
 
 | 항목 | 요구 사항 |
@@ -252,25 +299,6 @@ flowchart LR
 
 > AI 힌트는 플레이어 PC 안에서만 동작하며, 인터넷 연결 없이도 사용할 수 있습니다.  
 > 처음 힌트를 요청할 때는 모델을 불러오느라 시간이 조금 걸릴 수 있습니다.
-
-<br/>
-
-## AI Transparency
-
-**AI 생성 콘텐츠 사용 공개**
-- 이 게임에 사용된 일부 그래픽 에셋은 AI를 사용해 만들어졌습니다.
-- 게임 플레이 중 AI는 플레이어의 진행 기록을 바탕으로 일부 텍스트를 생성합니다.
-
-| AI 도구 | 활용 내역 | 인간 검수 여부 |
-|---------|----------|--------------|
-| Claude | 힌트 시스템 스크립트 초안 작성 (HintManager, PromptBuilder 등) | ✅ 팀원이 직접 검토 후 수정 |
-| ChatGPT | 기획 보조, 문서 초안 작성 | ✅ 팀원이 직접 검토 후 수정 |
-| Gemma 3 4B (LLMUnity, 게임 내장) | 게임 내 플레이어 맞춤형 힌트 실시간 생성 | ✅ 프롬프트 설계 및 결과 검증 |
-| Gemini | README 초안, 기본 이동 스크립트, Unity 구현 탐색 | ✅ 실제 상황과 맞는지 검토, 구현 구조가 팀의 의도랑 맞는지 확인 |
-| Blender AI 기능 | 일부 3D 에셋 생성 보조 | ✅ 팀원이 직접 수정 |
-
-> AI 출력물은 모두 팀원이 직접 검토하고 수정했습니다. 핵심 게임 로직, 퍼즐 설계, 레벨 디자인은 팀원이 직접 구현했습니다.  
-> 수정 · 거부 사례 및 신뢰 이슈 포함 전체 내용 → [AI_TRANSPARENCY.md](AI_TRANSPARENCY.md)
 
 <br/>
 
