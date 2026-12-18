@@ -1,332 +1,294 @@
 <div align="center">
-  
-<br/>
-
-![게임 로고](images/game_logo.png)
-
-# Do not open this box.
-
-### 상자를 열면 기이한 현상이 일어나는 골동품 상점에서 탈출하는 생존형 공포 게임.
-
-![Horror](https://img.shields.io/badge/공포-3498DB?style=for-the-badge)
-![1st Person](https://img.shields.io/badge/1인칭-3498DB?style=for-the-badge)
-![Single Player](https://img.shields.io/badge/싱글플레이어-3498DB?style=for-the-badge)
-![Escape](https://img.shields.io/badge/방탈출-3498DB?style=for-the-badge)
-![Survival](https://img.shields.io/badge/생존-3498DB?style=for-the-badge)
-![Anomaly](https://img.shields.io/badge/이상현상-3498DB?style=for-the-badge)
 
 <br/>
 
-2026-1학기 캡스톤 디자인과 창업 프로젝트 | **팀 규교굥 (Team 5)**  
+<img src="images/game_logo.png" alt="Do Not Open The Box 로고" width="560"/>
 
-지도교수 : 윤명국 교수님 | 이화여자대학교 컴퓨터공학과
+# Do Not Open The Box
+
+### 온디바이스 LLM 힌트 시스템을 탑재한 1인칭 3D 공포 방탈출 게임
 
 <br/>
 
+[![Steam](https://img.shields.io/badge/Steam_상점_페이지-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/4868630/)
 [![데모 영상](https://img.shields.io/badge/▶_데모_영상-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=JZrWJRSucn8)
 [![시연 가이드](https://img.shields.io/badge/🎮_시연_가이드-24292E?style=for-the-badge)](Self_demo.md)
 [![AI 투명성 리포트](https://img.shields.io/badge/🤖_AI_투명성_리포트-6A0DAD?style=for-the-badge)](AI_TRANSPARENCY.md)
-[![실험 결과](https://img.shields.io/badge/🧪_AI_실험_결과-2EA44F?style=for-the-badge)](experiments/ollama-experiments/README.md)
+
+<br/>
+
+*Do Not Open The Box is a first-person horror escape room where a voice on a walkie-talkie guides you out.  
+An on-device LLM reads how stuck you are and hints just enough — no server, no API cost, no internet required.*
 
 </div>
 
----
+<br/>
 
-## Contents
+## Overview
 
-- [게임 소개](#게임-소개)
-- [주요 기능](#주요-기능)
-- [스크린샷](#스크린샷)
-- [AI 힌트 시스템](#ai-힌트-시스템)
-- [설치 및 실행 방법](#설치-및-실행-방법)
-- [기술 소개](#기술-소개)
-- [시스템 구조](#시스템-구조)
-- [레포지토리 구조](#레포지토리-구조)
-- [AI 생성 콘텐츠 사용 공개](#ai-생성-콘텐츠-사용-공개)
-- [팀원 소개](#팀원-소개)
----
+**Do Not Open The Box**는 열지 말라는 상자를 연 뒤 낯선 방들에 갇힌 플레이어가, 무전기 너머 목소리의 도움을 받아 탈출하는 1인칭 3D 공포 방탈출 게임입니다. 2026년 12월 10일 Steam에 Windows · macOS 버전으로 정식 출시했습니다.
 
-# 게임 소개
+플레이어가 막혔을 때 무전기를 들면, 게임에 내장된 소형 LLM이 **지금 플레이어의 상황**에 맞는 힌트를 건넵니다. 힌트의 수위는 AI가 아니라 코드가 결정하고, AI는 그 결정을 자연스러운 문장으로 옮기는 역할만 맡습니다. 퍼즐을 스스로 푸는 재미는 지키면서, 외부 공략을 찾아 게임을 떠나는 일은 줄이는 것이 목표입니다.
 
-## 📦"금지된 상자, 당신이라면 상자를 여시겠습니까?"
-당신에겐 할머니께서 남기신 골동품 상점이 있습니다.<br/>
-그곳엔 한 오래된 신비로운 상자가 있습니다.<br/>
-그리고 유일한 규칙.<br/>
-**"무슨 일 있어도 그 상자를 열어보면 안 돼."**<br/>
-할머니께서는 마지막까지도 그 사실을 당부하셨습니다.<br/>
+| 구성 | 내용 |
+|------|------|
+| 🎮 게임 | Unity 6 · URP — 인트로 → 인형 방 → 와인 방 → 오르간 방 → 아웃트로, 한국어 · 영어 · 일본어 지원 |
+| 🤖 AI 힌트 시스템 | Gemma 3 4B를 LLMUnity(llama.cpp)로 게임 안에서 직접 구동 — 플레이어 상태 기반 5단계 적응형 힌트 |
+| 📦 오픈소스 패키지 | 인벤토리 · 방탈출 퍼즐 · AI 힌트 시스템을 Unity 패키지(UPM)로 분리해 공개 |
+
+<br/>
+
+## Story
+
+### 📦 "절대 열지 마시오. 당신이라면 이 상자를 여시겠습니까?"
+당신은 작은 골동품 상점을 운영하고 있습니다.<br/>
+오픈 준비를 마친 어느 날, 한 손님이 오래된 상자 하나를 팔러 찾아옵니다.<br/>
+경매에서 비싸게 구했다는 묵직한 상자, 그리고 그 위에 새겨진 단 하나의 경고.<br/>
+**"이 상자를 절대 열지 마시오."**<br/>
+손님이 떠나고, 상점에는 당신과 상자만 남았습니다.<br/>
 당신은 이 상자를 여시겠습니까?
 
-
-## 🔑"상자 안에 남은 마지막 희망, 탈출구를 찾으세요."
-금지된 상자가 열린 순간, 상점 안의 모든 규칙과 상식은 산산조각 났습니다.<br/>
-기괴한 환영, 스스로 움직이는 골동품, 그리고 당신을 위협하는 존재들.<br/>
-판도라의 상자에서 빠져나온 재앙들이 당신을 향해 손을 뻗습니다.<br/>
-이제 당신은 이 끔찍한 공간에서 살아남아야 합니다.<br/>
-숨겨진 퍼즐을 풀고, 곳곳에 깔린 함정을 피해 탈출구를 찾아내세요.<br/>
-가장 절망적인 상황에서 탈출한 끝에, 당신은 희망을 맞이할 것입니다.
+### 📻 "낯선 방에서 들려오는 목소리, 그 목소리를 따라 탈출하세요."
+상자를 연 순간, 정신을 차려 보니 당신은 낯선 방 안에 있습니다.<br/>
+그리고 무전기 너머로 누군가의 목소리가 들려옵니다.<br/>
+아주 오래전부터 이곳에 있었다는 그는 물건을 만질 수도, 움직일 수도 없습니다.<br/>
+문을 열고 나가는 건 오직 당신의 몫입니다.<br/>
+인형 방, 와인 방, 오르간 방. 주인을 잃은 물건들로 가득한 방에서 단서를 모으고 퍼즐을 풀어 문을 여세요.<br/>
+막힐 때는 무전기를 들어 보세요. 그가 지금 당신의 상황에 맞는 힌트를 건네줄 겁니다.<br/>
+그리고 마지막 문을 열었을 때, 당신은 이 방들에 숨겨진 진실과 마주하게 됩니다.
 
 <br/>
 
----
+## Problem
 
-# 주요 기능
+방탈출 · 퍼즐 게임은 "막히는 순간"에 몰입이 깨집니다. 그리고 그 순간을 AI로 해결하려 하면 비용 문제가 따라옵니다.
 
-## 🤖 AI 힌트 시스템
--   플레이어의 체류 시간, 힌트 요청 횟수, 실패 횟수, 진행률, 반복 조사 횟수 및 요청 방식을 분석해 HintEngine이 hintLevel 1~5를 결정
-- Ollama(gemma3:4b) 로컬 LLM이 씬 컨텍스트 기반 한국어 힌트 1~2문장 생성
-- 씬당 2회 사용 제한, 외부 서버 없이 완전 로컬 실행
-- AI 응답이 일정 시간(10초) 내 도착하지 않을 경우, 현재 힌트 레벨에 맞는 Fallback힌트를 반환한다. 
+| 대상 | 현재 겪는 어려움 |
+|------|----------------|
+| 🎮 플레이어 | 특정 퍼즐에서 막히면 외부 공략을 찾게 되고, 공략을 보는 순간 공포 분위기와 몰입이 함께 깨집니다. 기존 게임의 힌트는 미리 정해진 문구라 플레이어가 지금 어디서, 왜 막혔는지를 반영하지 못합니다. |
+| 🛠 인디 개발팀 | 클라우드 LLM으로 맞춤형 힌트를 만들면 플레이 시간에 비례해 API 비용이 쌓이고, 출시 후에도 서버를 계속 운영해야 합니다. 인터넷이 끊기면 힌트도 사라집니다. |
 
-## 🎮 게임 시스템
-- **상자 개봉 이벤트**: 금지된 상자를 여는 순간 공포 이벤트 트리거, 이후 모든 씬에 이상현상 발생
-- **단계형 공포 방탈출 구조**: 6개의 각 스테이지마다 고유한 퍼즐 구조 (와인잔 얼룩 교차점, 오르간 수리 및 연주 등)
-- **아이템 획득 및 사용**: 레이캐스트 기반 상호작용으로 단서 수집, 열쇠 사용, 탈출 아이템을 상자에 배치
-- **엔티티 시스템**: 씬별 배회하는 공포 엔티티, 소리 감지 및 추격 패턴 구현
-- **탈출 구조**: 퍼즐 완료 → 탈출 아이템 획득 → 상자에 배치 → 출구 개방의 6단계 순차 진행
+게임 속 LLM은 이미 등장했지만, 대부분 클라우드 서버에 의존합니다.
+
+| 항목 | 인조이 | 언커버 더 스모킹 건 | **Do Not Open The Box** |
+|------|:-----:|:-----:|:-----:|
+| 사용 모델 | NVIDIA ACE | GPT-4o | **Gemma 3 4B** |
+| 사용 목적 | NPC 대화 | NPC 대화 | **힌트 제공** |
+| 서비스 방식 | 클라우드 서버 | 클라우드 서버 | **플레이어 PC (온디바이스)** |
+| 출시 이후 LLM 비용 | 발생 | 발생 | **없음** |
+| 오프라인 플레이 | 불가 | 불가 | **가능** |
+
 <br/>
 
----
-# 스크린샷
+## Solution
 
-| 게임 플레이 | AI 힌트 UI | AI 힌트 생성 중 |
+> **"판단은 코드가, 문장은 AI가"**
+
+힌트를 얼마나 직접적으로 줄지는 `HintEngine`이 플레이어 상태를 점수로 계산해 결정하고, LLM은 그 결정과 씬 정보를 받아 1~2문장의 힌트로 옮기기만 합니다. 정답 정보는 LLM에 넘기지 않아 스포일러를 막고, 꼭 전달돼야 하는 "관찰 문장"은 코드가 직접 만듭니다.
+
+```
+플레이어 행동 기록 → HintEngine 레벨 판단(1~5) → 프롬프트 조립 → 내장 LLM 문장 생성 → 무전기로 출력
+```
+
+소형 모델이 잘하는 일(자연스러운 표현)과 코드가 잘하는 일(정확한 판단)을 나눠, 작은 모델로도 예측 가능한 힌트 품질과 표현의 다양성을 함께 확보했습니다.
+
+<br/>
+
+## Key Features
+
+| 기능 | 설명 |
+|------|------|
+| 📻 무전기 힌트 | `F` 키로 무전기를 열고 힌트를 요청합니다. 씬당 10회, 게임을 다시 켜면 초기화됩니다. |
+| 🎚 5단계 적응형 힌트 | 힌트 이력 · 요청 방식 · 정체 시간 · 진행률 · 반복 조사 5가지 지표로 힌트 수위를 1~5단계로 조절합니다. 오래 막힐수록 더 구체적인 힌트가 나옵니다. |
+| 👀 관찰 문장 + AI 힌트 | "곰 인형을 한 번 던져봤지"처럼 플레이어가 방금 한 행동을 코드가 먼저 짚고, 이어서 LLM이 다음 방향을 제시합니다. 같은 단계를 다시 물으면 내용은 같되 다른 표현으로 답합니다. |
+| ⚙️ 난이도 연동 | 설정 화면의 Easy(3~5단계) · Medium(1~5단계) · Hard(1~3단계)에 따라 힌트 범위가 달라집니다. |
+| 🌐 3개 언어 | 게임 UI와 AI 힌트 모두 한국어 · 영어 · 일본어로 출력됩니다. 게임 언어를 바꾸면 힌트 언어도 따라 바뀝니다. |
+| 🛟 폴백 힌트 | LLM 로드에 실패하거나 응답이 늦으면(첫 글자 30초 / 글자 사이 10초 초과) 현재 단계 · 레벨에 맞는 고정 힌트로 대신합니다. 어떤 PC에서도 힌트가 끊기지 않습니다. |
+| 🧩 3개의 방, 서로 다른 퍼즐 | 인형 방 · 와인 방 · 오르간 방. 레이캐스트 기반 상호작용과 인벤토리로 단서를 모으고 퍼즐을 풀어 다음 방으로 나아갑니다. |
+
+<br/>
+
+## Screenshots
+
+<div align="center">
+
+| 게임 플레이 | AI 힌트 UI | 방 내부 |
 |:-----------:|:----------:|:--------------:|
-| ![gameplay](images/game_play.png) | ![hint_ui](images/game_hint_ui.png) | ![hint_ai](images/hint_ai_announcing.png) |
+| ![gameplay](images/game_play.png) | ![hint_ui](images/game_hint_ui.png) | ![room](images/game_room.png) |
+| 1인칭으로 방을 탐색하며 단서를 수집합니다. | 무전기를 열면 남은 힌트 횟수와 함께 힌트를 요청할 수 있습니다. | 주인을 잃은 물건들로 가득한 방에서 퍼즐을 풉니다. |
 
----
+</div>
 
-# 데모 영상
+### 데모 영상
 
-[데모 영상 보기](https://www.youtube.com/watch?v=JZrWJRSucn8)
-https://www.youtube.com/watch?v=JZrWJRSucn8
-
----
-
-# AI 생성 콘텐츠 사용 공개
-
-- 이 게임에 사용된 일부 그래픽 에셋은 AI를 사용해 만들어졌습니다.
-- 게임 플레이 중 AI는 플레이어의 진행 기록을 바탕으로 일부 텍스트를 생성합니다.
+[![데모 영상](https://img.shields.io/badge/▶_YouTube에서_보기-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=JZrWJRSucn8)
 
 <br/>
 
----
-
-# 설치 및 실행 방법
-
-## 실행 환경
-
-| 항목 | 요구 사항 |
-|------|----------|
-| Unity 버전 | 6000.3.11f1 |
-| 운영체제 | Windows 10 이상 / macOS 12 이상 |
-| AI 런타임 | [Ollama](https://ollama.com) (gemma3:4b 모델) |
-
-## ▶ 빠른 시작 (빌드 파일 실행)
-
-1. GitHub 상단 `Code → Download ZIP` 또는 `Builds` 폴더만 다운로드
-```bash
-svn export https://github.com/muffinhead03/Start2026_1/trunk/Builds
-```
-2. Ollama 설치 후 모델 다운로드 (최초 1회, 약 2.5GB)
-```bash
-ollama pull gemma3:4b
-```
-3. Ollama 실행
-```bash
-ollama run gemma3:4b
-```
-4. 운영체제에 맞는 실행 파일 실행
-   - Windows: `Builds/Start2026_1.exe`
-   - macOS: `Builds/Start2026_1.app`
-
-> ⚠️ `Start2026_1_Data` 폴더와 실행 파일이 반드시 같은 경로에 있어야 합니다.  
-> ⚠️ Ollama가 실행되지 않은 상태에서는 무전기 힌트 기능을 사용할 수 없습니다.
-
-처음 실행하는 분은 [Self_demo.md](Self_demo.md)를 참고하세요.
-
-## 🛠 개발 환경에서 실행 (Unity Editor)
-
-```bash
-git clone https://github.com/muffinhead03/Start2026_1.git
-```
-
-1. Unity Hub → `Add` → 클론한 폴더 선택
-2. Unity **6000.3.11f1** 버전으로 열기 (버전 불일치 시 렌더링 오류 발생 가능)
-3. `Assets/Scenes/BeforeGame/StartingScene.unity` 를 열고 Play
-4. AI 힌트 시스템 사용 시 Ollama가 백그라운드에서 실행 중이어야 함
-
-```bash
-ollama pull gemma3:4b   # 최초 1회
-ollama run gemma3:4b    # 게임 실행 전 매번
-```
-
-<br/>
-
-
----
-
-# 기술 소개
-
-| Category | Tech Stack |
-| :--- | :--- |
-| **Engine** | ![Unity](https://img.shields.io/badge/Unity_3D-100000?style=for-the-badge&logo=unity&logoColor=white) |
-| **Language** | ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white) |
-| **AI** | ![Ollama](https://img.shields.io/badge/Ollama_Gemma3-000000?style=for-the-badge&logo=ollama&logoColor=white) |
-| **Platform** | ![Windows](https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white) ![MacOS](https://img.shields.io/badge/MacOS-000000?style=for-the-badge&logo=apple&logoColor=white) |
-| **Rendering** | ![URP](https://img.shields.io/badge/Unity_URP-5E5E5E?style=for-the-badge&logo=unity&logoColor=white) |
-
-<br/>
-
----
-
-# 시스템 구조
+## AI Hint Pipeline
 
 ![시스템 구조](images/system_architecture.png)
 
-플레이어가 무전기로 힌트를 요청하면 Unity가 로컬 Ollama 서버에 HTTP 요청을 보냅니다.
-플레이어의 진행 상황(체류 시간, 발견 단서, 실패 횟수)을 분석해 1~5단계 맞춤형 힌트를 생성합니다.
-힌트 수준 결정은 LLM에 맡기지 않고 HintEngine의 결정론적 가중 점수 알고리즘이 담당합니다. LLM은 결정된 힌트 수준과 씬 컨텍스트를 바탕으로 자연스러운 문장을 생성합니다. 즉, “판단은 코드가, 문장은 AI가”라는 원칙으로 예측 가능한 힌트 제어와 표현 다양성을 함께 확보했습니다.
-
 ```mermaid
 flowchart TD
-    A["F키 → 무전기 UI 활성화\n씬당 2회 사용 가능"]
-    B["힌트 유형 선택\n퍼즐 · 탈출구 · 엔티티"]
-    C["플레이어 위치\n씬 ID · 현재 좌표"]
+    A["F키 → 무전기 UI 활성화\n씬당 10회 사용 가능"]
+    C["플레이어 위치\n현재 방 · 근처 오브젝트"]
     D["인벤토리\n소지 아이템 목록"]
-    E["씬 상태\n단서 수집 여부 등"]
-    F["HintEngine\n감정 35% · 요청방식 25% · 정체 20%\n진행률 15% · 반복조사 5%\n→ hintLevel 1~5 결정"]
-    G["PromptBuilder\n씬 컨텍스트 + 플레이어 상태 → 프롬프트 조립"]
-    H["Ollama 로컬 LLM (gemma3:4b)\n시스템 프롬프트 + 질문 + 컨텍스트 → 힌트 생성\n외부 서버 없음 · localhost:11434 · API 비용 없음"]
-    I["무전기 UI에 힌트 텍스트 출력\n플레이어 화면에 한국어 1~2문장 표시"]
+    E["씬 상태\n완료한 퍼즐 단계 · 최근 행동"]
+    F["HintEngine\n힌트 이력 35% · 요청방식 25% · 정체 20%\n진행률 15% · 반복조사 5%\n→ hintLevel 1~5 결정"]
+    S["설정 난이도 보정\nEasy 3~5 · Medium 1~5 · Hard 1~3"]
+    G["PromptBuilder\n씬 컨텍스트 + 플레이어 상태 + 게임 언어 → 프롬프트 조립"]
+    H["내장 LLM (Gemma 3 4B · LLMUnity)\n게임 프로세스 안에서 추론\n외부 서버 없음 · API 비용 없음"]
+    O["관찰 문장 (코드 생성)\n예: 곰 인형을 한 번 던져봤지"]
+    FB["Fallback\nLLM 로드 실패 · 응답 지연 시\n레벨별 고정 힌트"]
+    I["무전기 UI에 힌트 출력\n관찰 문장 + 1~2문장 힌트 (한/영/일)"]
 
-    A --> B
-    B --> F
+    A --> F
     C --> F
     D --> F
     E --> F
-    F --> G
+    F --> S
+    S --> G
     G --> H
+    E --> O
+    O --> I
     H --> I
-
-    N["외부 서버 불필요 · 인터넷 연결 불필요 · 플레이어 PC에서 완전 로컬 실행"]
-    H -.-> N
+    H -. 실패 · 지연 .-> FB
+    FB --> I
 ```
 
----
-
-# AI 힌트 시스템
-
-플레이어가 무전기(F키)로 힌트를 요청하면, 4단계 파이프라인을 거쳐 상황에 맞는 힌트가 생성됩니다.
-
 ### 힌트 레벨 결정 로직
-`HintEngine`이 플레이어 상태(`PlayerState`)를 5가지 지표로 분석해 가중합산 점수를 계산하고, 점수에 따라 `hintLevel 1~5`를 결정합니다. 레벨이 높을수록 직접적인 힌트를 제공합니다.
+
+`HintEngine`이 플레이어 상태(`PlayerState`)를 5가지 지표로 분석해 가중합산 점수를 계산하고, 점수 구간에 따라 `hintLevel 1~5`를 결정합니다.
+
 | 지표 | 가중치 | 주요 판단 기준 |
 |------|:------:|--------------|
-| 감정 점수 (체류 시간 + 힌트 횟수 + 실패 횟수) | **35%** | 플레이어 답답함 추정 |
-| 힌트 요청 방식 (direct / indirect) | **25%** | 플레이어가 직접 힌트를 선택했는지 여부 |
+| 힌트 이력 점수 (체류 시간 + 힌트 횟수 + 실패 횟수) | **35%** | 플레이어 답답함 추정 |
+| 힌트 요청 방식 (direct / indirect) | **25%** | 플레이어가 직접 힌트를 선택했는지 여부 (현재는 indirect 고정) |
 | 정체 점수 (실패 횟수 + 체류 시간) | **20%** | 같은 자리에서 막힌 정도 |
 | 진행률 (완료 단계 / 전체 단계) | **15%** | 남은 퍼즐 단계 비율 |
 | 반복 조사 횟수 | **5%** | 같은 오브젝트를 3회 이상 반복 조사 |
 
-**레벨 구간**
+| 점수 | 0 ~ 2 미만 | 2 ~ 3 미만 | 3 ~ 4 미만 | 4 ~ 5 미만 | 5 이상 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 힌트 레벨 | Level 1 (가장 간접적) | Level 2 | Level 3 | Level 4 | Level 5 (가장 직접적) |
 
-| 점수 범위 | 힌트 레벨 |
-|:--------:|:--------:|
-| 0 ~ 2 미만 | Level 1 (가장 간접적) |
-| 2 ~ 3 미만 | Level 2 |
-| 3 ~ 4 미만 | Level 3 |
-| 4 ~ 5 미만 | Level 4 |
-| 5 이상 | Level 5 (가장 직접적) |
+| 설정 난이도 | 힌트 레벨 범위 | 설명 |
+|:--------:|:--------:|------|
+| Easy | 3 ~ 5 | 첫 힌트부터 물건 이름을 분명하게 알려줌 |
+| Medium (기본) | 1 ~ 5 | 점수에 따라 전 구간 사용 |
+| Hard | 1 ~ 3 | 행동 · 정답 단계(4~5)는 끝까지 보여주지 않음 |
 
 > 모델 선정 과정 및 실험 결과 → [experiments/ollama-experiments/README.md](experiments/ollama-experiments/README.md)
 
-# 레포지토리 구조
+<br/>
 
-```text
-📂 Start2026_1/
-├── 📂 .github/                           # GitHub 협업 설정
-│   ├── 📂 ISSUE_TEMPLATE/                # 이슈 템플릿 (버그/기능 제안)
-│   └── pull_request_template.md          # PR 템플릿
-├── 📂 Assets/                            # 유니티 프로젝트 에셋
-│   ├── 📂 Animation/                     # 애니메이션 클립 및 컨트롤러
-│   ├── 📂 ArtSource/                     # 아트 원본 소스 파일
-│   ├── 📂 BlenderAssetTest/              # 블렌더 에셋 연동 테스트 폴더
-│   ├── 📂 FontCollector/                 # 폰트 리소스 모음
-│   ├── 📂 Material/                      # 3D 모델 머티리얼 및 텍스처
-│   ├── 📂 Meshes/                        # 3D 메시 파일
-│   ├── 📂 MobileDependencyResolver/      # 모바일/외부 패키지 종속성 관리
-│   ├── 📂 Music/                         # 배경음악 및 오디오 파일
-│   ├── 📂 Prefabs/                       # 게임 내 재사용 가능한 프리팹 오브젝트
-│   ├── 📂 Resources/                     # 런타임 동적 로드용 리소스
-│   ├── 📂 Scenes/                        # 게임 씬
-│   ├── 📂 Scripts/                       # C# 스크립트
-│   │   └── 📂 AI_test/                   # AI 힌트 시스템 (HintManager 등)
-│   ├── 📂 Settings/                      # 유니티 환경 및 렌더링 설정 (URP 등)
-│   ├── 📂 Sounds/                        # 효과음 파일
-│   ├── 📂 TextMesh Pro/                  # TextMesh Pro 폰트 및 설정
-│   ├── 📂 TimeLine/                      # 타임라인 애니메이션 데이터
-│   └── 📂 _Recovery/                     # 복구용 백업 파일
-├── 📂 BlenderPractice/                   # 블렌더 3D 모델링 작업 및 연습 파일
-├── 📂 doc/                               # 프로젝트 관련 문서 및 발표 자료
-├── 📂 Builds/                            # 게임실행파일
-├── 📂 experiments/
-│   └── 📂 ollama-experiments/            # Ollama AI 힌트 시스템 실험 및 결과 데이터
-│       ├── README.md                     # 실험 개요 및 모델 비교 결과
-│       ├── 📂 prompts/                   # 버전별 시스템 프롬프트 기록
-│       └── 📂 results/                   # 씬/케이스별 응답 로그
-├── 📂 images/                            # README에 사용되는 이미지 파일
-├── 📂 Packages/                          # 유니티 패키지
-├── 📂 ProjectSettings/                   # 유니티 프로젝트 설정
-├── AI_TRANSPARENCY.md                    # AI 투명성 리포트
-├── INDUSTRY_TRACK.md                     # 경쟁 게임 분석 및 차별점 정리
-├── Ideation.MD                           # 게임 기획 및 아이디어 정리 문서
-├── ProjectDescription.md                 # 프로젝트 상세 설명 문서
-├── README.md                             # 레포지토리 메인 소개 문서
-├── Self_demo.md                          # 게임 시연 가이드
-├── Start2026_1.slnx                      # 프로젝트 솔루션 파일
-├── index.html                            # 웹 호스팅용 메인 인덱스 페이지
-└── Team_Ground_Rule.md                   # 팀 협업 규칙 및 그라운드 룰 문서
-```
+## Tech Stack
+
+| 영역 | 사용 기술 |
+|------|----------|
+| Engine | Unity 6 (6000.3.11f1) · URP · New Input System · TextMesh Pro |
+| Language | C# |
+| AI | Gemma 3 4B (Q4_K_M, 약 2.3GB) · LLMUnity · LlamaLib (llama.cpp) — 토큰 스트리밍, 로딩 씬 사전 워밍업 |
+| 3D · Art | Blender · Clip Studio |
+| Platform | Windows (x64) · macOS (Apple Silicon) · Steam |
+| Collaboration | GitHub (이슈 · PR 템플릿, 브랜치 전략) |
 
 <br/>
 
+## Repository Structure
 
-# 팀원 소개
-[![Contributors](https://contrib.rocks/image?repo=muffinhead03/Start2026_1)](https://github.com/muffinhead03/Start2026_1/graphs/contributors)
-
-| 이름 | 역할 |
+| 경로 | 내용 |
 |------|------|
-| 정혜교 | PM, Unity 씬 개발, Blender 3D 에셋 제작 |
-| 윤민주 | 기획, Unity 씬 개발, 레벨 디자인 |
-| 박남규 | AI 힌트 시스템 개발, Unity 씬 개발 |
+| `Assets/Scenes/` | 게임 씬 — 로딩 · 시작 · 인트로 · 인형 방 · 와인 방 · 오르간 방 · 아웃트로 |
+| `Assets/Scripts/AI_test/Core/` | AI 힌트 판단 로직 — `HintEngine`, `PromptBuilder`, `PlayerState` 등 (게임 콘텐츠와 분리) |
+| `Assets/Scripts/AI_test/Runtime/` | 힌트 런타임 — `HintManager`, `LLMClient`, 씬별 `HintBridge` · `RoomData`, 힌트 다국어 데이터 |
+| `Assets/Scripts/Localization/` | 게임 전체 다국어(한/영/일) 시스템 |
+| `Assets/Prefabs/` | 재사용 프리팹 (`LLM_Manager` 등) |
+| `Assets/StreamingAssets/` | LlamaLib 네이티브 런타임 · 모델 파일 위치 |
+| `experiments/` | AI 힌트 모델 선정 실험 · 프롬프트 버전 · 응답 로그 |
+| `Licenses/` · `THIRD_PARTY_NOTICES.md` | 빌드에 함께 배포되는 서드파티 라이선스 (Gemma, LLMUnity, llama.cpp) |
+| `doc/` · `meeting-log.md` | 프로젝트 문서 · 팀 회의록 |
+| `AI_TRANSPARENCY.md` | AI 도구 활용 및 검수 내역 |
+
 <br/>
 
----
+## Open Source
 
-# AI 투명성 리포트
+게임에 쓴 핵심 시스템을 다른 Unity 프로젝트에서도 쓸 수 있도록 UPM 패키지로 분리해 공개했습니다.
+
+| 패키지 | 내용 |
+|--------|------|
+| [HintAIPackage](https://github.com/OpenSource2026Team05/HintAIPackage) | 플레이어 상태 기반 적응형 힌트 엔진 + 온디바이스 LLM 연동 파이프라인 |
+| [EscapeRoomKit](https://github.com/OpenSource2026Team05/EscapeRoomKit) | 열쇠 · 번호 잠금 · 소품 배치 등 방탈출 퍼즐 기믹 |
+| [InventoryPackage](https://github.com/OpenSource2026Team05/InventoryPackage) | 아이템 획득 · 사용 인벤토리 시스템 |
+
+<br/>
+
+## Play
+
+| 항목 | 요구 사항 |
+|------|----------|
+| 운영체제 | Windows 10 이상 (64bit) / macOS (Apple Silicon) |
+| 저장 공간 | 약 3GB 이상 (AI 모델 약 2.3GB 포함) |
+| 추가 설치 | 없음 — AI 모델이 게임에 내장되어 있음 |
+
+1. [Steam 상점 페이지](https://store.steampowered.com/app/4868630/)에서 게임 설치
+2. 실행 후 설정 화면에서 언어 · 힌트 난이도 선택
+3. 게임 중 `F` 키로 무전기를 열고 힌트 요청
+
+> AI 힌트는 플레이어 PC 안에서만 동작하며, 인터넷 연결 없이도 사용할 수 있습니다.  
+> 처음 힌트를 요청할 때는 모델을 불러오느라 시간이 조금 걸릴 수 있습니다.
+
+<br/>
+
+## AI Transparency
+
+**AI 생성 콘텐츠 사용 공개**
+- 이 게임에 사용된 일부 그래픽 에셋은 AI를 사용해 만들어졌습니다.
+- 게임 플레이 중 AI는 플레이어의 진행 기록을 바탕으로 일부 텍스트를 생성합니다.
 
 | AI 도구 | 활용 내역 | 인간 검수 여부 |
 |---------|----------|--------------|
 | Claude | 힌트 시스템 스크립트 초안 작성 (HintManager, PromptBuilder 등) | ✅ 팀원이 직접 검토 후 수정 |
 | ChatGPT | 기획 보조, 문서 초안 작성 | ✅ 팀원이 직접 검토 후 수정 |
-| Ollama (gemma3:4b) | 게임 내 플레이어 맞춤형 힌트 실시간 생성 | ✅ 프롬프트 설계 및 결과 검증 |
+| Gemma 3 4B (LLMUnity, 게임 내장) | 게임 내 플레이어 맞춤형 힌트 실시간 생성 | ✅ 프롬프트 설계 및 결과 검증 |
 | Gemini | README 초안, 기본 이동 스크립트, Unity 구현 탐색 | ✅ 실제 상황과 맞는지 검토, 구현 구조가 팀의 의도랑 맞는지 확인 |
 | Blender AI 기능 | 일부 3D 에셋 생성 보조 | ✅ 팀원이 직접 수정 |
 
-> AI 출력물은 모두 팀원이 직접 검토하고 수정했습니다.
-> 핵심 게임 로직, 퍼즐 설계, 레벨 디자인은 팀원이 직접 구현했습니다.
-> 수정·거부 사례 및 신뢰 이슈 포함 전체 내용 → [AI_TRANSPARENCY.md](AI_TRANSPARENCY.md)
+> AI 출력물은 모두 팀원이 직접 검토하고 수정했습니다. 핵심 게임 로직, 퍼즐 설계, 레벨 디자인은 팀원이 직접 구현했습니다.  
+> 수정 · 거부 사례 및 신뢰 이슈 포함 전체 내용 → [AI_TRANSPARENCY.md](AI_TRANSPARENCY.md)
 
----
-## 현재 구현 현황
+<br/>
 
-> **현재 공개 빌드 기준:** Room 1과 Room 2를 플레이할 수 있으며, 로컬 AI 힌트 시스템은 두 Room에 연동되어 있습니다.
+## Team
 
-| 항목          | 상태      | 설명                                                                        |
-| ----------- | ------- | ------------------------------------------------------------------------- |
-| Room 1      | 구현 완료   | 와인 얼룩 색상 → 알파벳 시프트 → 가구 이름 해독 퍼즐                                          |
-| Room 2      | 구현 완료   | 파이프 수집 → 오르간 수리 → 악보 연주 퍼즐                                                |
-| AI 힌트 시스템   | 구현 완료   | HintEngine이 플레이어 상태를 바탕으로 `hintLevel` 1~5를 결정하고, Ollama가 자연어 힌트를 생성       |
-| 폴백 힌트       | 구현 완료   | AI 응답이 10초를 초과하면 힌트 레벨에 맞는 고정 힌트를 반환                                      |
-| 요청 방식 선택 UI | 미구현     | 현재 `hintType`은 `indirect`로 고정되어 동작하며, `direct / indirect` 선택 UI는 후속 구현 예정 |
-| Room 3~6    | 개발 진행 중 | 피아노 룸, 인형 방, 거울 방, 양초 방의 퍼즐·엔티티·힌트 컨텍스트를 후속 구현 예정                         |
+<div align="center">
 
+| 정혜교 | 윤민주 | 박남규 |
+|:---:|:---:|:---:|
+| <a href="https://github.com/muffinhead03"><img src="https://github.com/muffinhead03.png" width="120" alt="정혜교 프로필 사진"/></a> | <a href="https://github.com/mjyuung"><img src="https://github.com/mjyuung.png" width="120" alt="윤민주 프로필 사진"/></a> | <a href="https://github.com/png401"><img src="https://github.com/png401.png" width="120" alt="박남규 프로필 사진"/></a> |
+| [@muffinhead03](https://github.com/muffinhead03) | [@mjyuung](https://github.com/mjyuung) | [@png401](https://github.com/png401) |
+| 일정 조율, Localization 담당,<br/>인벤토리 시스템 개발, 튜토리얼 씬 개발 | 아트 에셋 제작,<br/>Raycast 기반 상호작용 시스템 개발,<br/>Organ 씬 기획 및 개발 | AI 힌트 시스템 개발,<br/>mac 버전 빌드 및 Steam 제출용 통합 담당,<br/>Wine 씬 기획 및 개발 |
+
+지도교수: 윤명국 교수님 (이화여자대학교 · 컴퓨터공학과)
+
+</div>
+
+<br/>
+
+## License
+
+본 프로젝트의 소스 코드는 [MIT License](LICENSE) 하에 배포됩니다. 게임에 포함된 Gemma 모델은 [Gemma Terms of Use](Licenses/Gemma_Terms_of_Use.txt)를, 그 밖의 서드파티 소프트웨어는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 따릅니다.
+
+<br/>
+
+<div align="center">
+
+**Built with Gemma**
+
+2026 이화여자대학교 캡스톤디자인과창업프로젝트
+
+Team 05 규교굥 — 정혜교 · 윤민주 · 박남규
+
+</div>
