@@ -11,7 +11,9 @@
 <br/>
 
 [![Steam](https://img.shields.io/badge/Steam_상점_페이지-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/4868630/)
-[![데모 영상](https://img.shields.io/badge/▶_데모_영상-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=JZrWJRSucn8)
+[![데모 영상](https://img.shields.io/badge/▶_데모_영상-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=nRWqT2FWCNg)
+[![실행 방법](https://img.shields.io/badge/🛠_실행_방법-24292E?style=for-the-badge)](#실행-방법)
+[![회의록](https://img.shields.io/badge/📝_회의록-6E5494?style=for-the-badge)](meeting-log.md)
 
 <br/>
 
@@ -24,7 +26,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 ## Overview
 
-**Do Not Open The Box**는 열지 말라는 상자를 연 뒤 낯선 방들에 갇힌 플레이어가, 무전기 너머 목소리의 도움을 받아 탈출하는 1인칭 3D 공포 방탈출 게임입니다. 2026년 12월 10일 Steam에 Windows · macOS 버전으로 정식 출시했습니다.
+**Do Not Open The Box**는 열지 말라는 상자를 연 뒤 낯선 방들에 갇힌 플레이어가, 무전기 너머 목소리의 도움을 받아 탈출하는 1인칭 3D 공포 방탈출 게임입니다. 2026년 12월 10일 Steam에 Windows · macOS 버전으로 **무료** 출시했습니다.
 
 플레이어가 막혔을 때 무전기를 들면, 게임에 내장된 소형 LLM이 **지금 플레이어의 상황**에 맞는 힌트를 건넵니다. 힌트의 수위는 AI가 아니라 코드가 결정하고, AI는 그 결정을 자연스러운 문장으로 옮기는 역할만 맡습니다. 퍼즐을 스스로 푸는 재미는 지키면서, 외부 공략을 찾아 게임을 떠나는 일은 줄이는 것이 목표입니다.
 
@@ -51,6 +53,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 | 항목 | 내용 |
 |------|------|
 | 🗓 출시일 | 2026년 12월 10일 |
+| 💰 가격 | **무료** |
 | 💻 플랫폼 | Windows · macOS 동시 출시 |
 | 🌐 지원 언어 | 한국어 · English · 日本語 |
 | 🤖 AI | 게임에 LLM 내장 — 오프라인 플레이 가능, 출시 후 AI 운영 비용 0원 |
@@ -58,9 +61,32 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 <br/>
 
+## 실행 방법
+
+### ▶ 플레이하기 (Steam)
+
+| 항목 | 요구 사항 |
+|------|----------|
+| 운영체제 | Windows 10 이상 (64bit) / macOS (Apple Silicon) |
+| 저장 공간 | 약 3GB 이상 (AI 모델 약 2.3GB 포함) |
+| 추가 설치 | 없음 — AI 모델이 게임에 내장되어 있음 |
+
+1. [Steam 상점 페이지](https://store.steampowered.com/app/4868630/)에서 게임 설치 (무료)
+2. 실행 후 설정 화면에서 언어 · 힌트 난이도 선택
+3. 게임 중 `F` 키로 무전기를 열고 힌트 요청
+
+> AI 힌트는 플레이어 PC 안에서만 동작하며, 인터넷 연결 없이도 사용할 수 있습니다.  
+> 처음 힌트를 요청할 때는 모델을 불러오느라 시간이 조금 걸릴 수 있습니다.
+
+### 🛠 소스 코드로 실행하기
+
+조작법, AI 힌트 사용법, Unity Editor에서 소스 코드로 실행하는 방법, 문제 해결은 **[실행 가이드 (Self_demo.md)](Self_demo.md)** 에 정리되어 있습니다.
+
+<br/>
+
 ## Story
 
-### 📦 "절대 열지 마시오. 당신이라면 이 상자를 여시겠습니까?"
+### 📦 "당신이라면 이 상자를 여시겠습니까?"
 당신은 작은 골동품 상점을 운영하고 있습니다.<br/>
 오픈 준비를 마친 어느 날, 한 손님이 오래된 상자 하나를 팔러 찾아옵니다.<br/>
 경매에서 비싸게 구했다는 묵직한 상자, 그리고 그 위에 새겨진 단 하나의 경고.<br/>
@@ -97,6 +123,36 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 | 서비스 방식 | 클라우드 서버 | 클라우드 서버 | **플레이어 PC (온디바이스)** |
 | 출시 이후 LLM 비용 | 발생 | 발생 | **없음** |
 | 오프라인 플레이 | 불가 | 불가 | **가능** |
+
+<br/>
+
+## Background Evidence
+
+"막히면 떠난다"는 문제가 실제로 일어나는지 베타 테스트로 직접 확인한 뒤, 그 결과를 공개 통계 · 선행 연구와 대조했습니다.
+
+**자체 베타 테스트** <sub>2026.09.29 – 10.08 · 온라인 설문 · 참여 10명</sub>
+
+| 결과 | 내용 | 응답 기준 |
+|:---:|------|------|
+| **4 / 4** | 끝까지 클리어하지 못한 테스터 전원이 "무엇을 해야 할지 몰라 막힌 적"이 **여러 번 이상** 있었다 | 미클리어 4명 |
+| **3 / 4** | 클리어하지 못한 가장 큰 이유로 "무엇을 해야 하는지 알기 어려웠다", "목표가 명확하지 않았다", "AI 힌트가 충분히 도움이 되지 않았다"를 꼽았다 | 미클리어 4명 |
+| **8 / 10** | 플레이 중 무전기 **AI 힌트를 1회 이상 사용**했다 | 전체 10명 |
+
+막히는 순간은 실제로 존재했고, 테스터 대부분은 그 순간 게임 안의 힌트를 찾았습니다. 문제는 힌트가 있느냐가 아니라 **얼마나 정확한 힌트를 주느냐**였습니다.
+
+**공개 통계 · 선행 연구**
+
+| | 확인된 사실 (외부 연구) | 출처 |
+|:---:|------|------|
+| ① | **대부분의 플레이어는 게임을 끝까지 하지 않는다** — 2023·2024년 호평작 100개의 엔딩 업적 달성률 평균 **38.8%** | Digitec, 2025 |
+| ② | **막힘(stuck)은 부정적 감정과 몰입 단절로 이어진다** — 게임 속 "막힘" 개념에 대한 체계적 문헌 연구 | Drey et al., CHI PLAY 2021 |
+| ③ | **막힌 상태를 감지해 주는 적응형 힌트는 경험을 개선한다** — 퍼즐 게임 플레이어 30명 대조 실험에서, 적응형 힌트를 받은 그룹의 게임 경험 · 힌트 유용성 점수가 대조군보다 유의하게 높고 좌절감은 낮았다 | He et al. (CUHK-Shenzhen) |
+
+**그래서 Do Not Open The Box는**
+
+플레이어가 막혀서 떠나기 전에 게임 안에서 도움을 받을 수 있어야 합니다. 하지만 정답을 바로 알려주면 스스로 푸는 재미가 사라집니다. 그래서 힌트는 **플레이어가 원할 때만**, **지금 얼마나 막혀 있는지에 맞는 수위로**, **정답은 빼고** 건네도록 설계했습니다.
+
+<sub>Sources — ① [Belancic, "Hardly anyone finishes games", Digitec, 2025](https://www.digitec.ch/en/page/hardly-anyone-finishes-games-so-why-are-they-so-long-37002) · ② [Drey et al., "To Be or Not to Be Stuck, or Is It a Continuum?", Proc. ACM HCI (CHI PLAY), 2021](https://doi.org/10.1145/3474656) · ③ [He, Zhu & Cai, "An Adaptive Hint System for Puzzle Games: A Multimodal-based Approach", CUHK-Shenzhen](https://faculty.washington.edu/weicaics/paper/papers/HaoHZC2022.pdf)</sub>
 
 <br/>
 
@@ -149,7 +205,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 <div align="center">
 
-<a href="https://www.youtube.com/watch?v=JZrWJRSucn8"><img src="https://img.youtube.com/vi/JZrWJRSucn8/hqdefault.jpg" alt="데모 영상 보기" width="640"/></a>
+<a href="https://www.youtube.com/watch?v=nRWqT2FWCNg"><img src="https://img.youtube.com/vi/nRWqT2FWCNg/hqdefault.jpg" alt="데모 영상 보기" width="640"/></a>
 
 ▶ 이미지를 누르면 YouTube에서 데모 영상이 재생됩니다.
 
@@ -159,31 +215,11 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 ## AI Hint Pipeline
 
-플레이어가 무전기로 힌트를 요청하면, 아래 흐름이 모두 플레이어 PC 안에서 처리됩니다. 외부 서버, 인터넷 연결, API 비용이 필요 없습니다.
+<div align="center">
+<img src="images/hint_pipeline.svg" alt="AI 힌트 파이프라인: 힌트 요청 → HintEngine → 난이도 보정 → PromptBuilder → Gemma 3 4B → 무전기 출력, 실패 시 폴백 힌트" width="100%"/>
+</div>
 
-```mermaid
-flowchart LR
-    A["📻 힌트 요청<br/>F키 · 씬당 10회"] --> B["🎚 HintEngine<br/>5개 지표로<br/>레벨 1~5 결정"]
-    B --> C["⚙️ 난이도 보정<br/>Easy · Medium · Hard"]
-    C --> D["🧩 PromptBuilder<br/>씬 정보 + 플레이어 상태<br/>+ 게임 언어"]
-    D --> E["🤖 Gemma 3 4B<br/>게임 내장 LLM"]
-    E --> F["💬 무전기 출력<br/>관찰 문장 + 힌트 1~2문장"]
-    E -. 로드 실패 · 응답 지연 .-> G["🛟 폴백<br/>레벨별 고정 힌트"]
-    G --> F
-
-    classDef step fill:#1f1f1f,stroke:#8b0000,stroke-width:1.5px,color:#f2f2f2
-    classDef ai fill:#8b0000,stroke:#ff6b6b,stroke-width:2px,color:#ffffff
-    classDef fb fill:#2b2b2b,stroke:#777,stroke-dasharray:4 3,color:#cccccc
-    class A,B,C,D,F step
-    class E ai
-    class G fb
-```
-
-| 단계 | 담당 | 하는 일 |
-|------|------|--------|
-| 판단 | `HintEngine` (코드) | 플레이어 상태를 점수로 계산해 힌트 수위(레벨 1\~5)를 결정 |
-| 조립 | `PromptBuilder` (코드) | 정답은 빼고, 씬 정보 · 레벨 · 게임 언어로 프롬프트를 구성 |
-| 표현 | Gemma 3 4B (AI) | 결정된 수위에 맞춰 1\~2문장의 자연스러운 힌트를 생성 |
+<br/>
 
 <details>
 <summary><b>힌트 레벨 결정 로직 자세히 보기</b></summary>
@@ -215,6 +251,56 @@ flowchart LR
 > 모델 선정 과정 및 실험 결과 → [experiments/ollama-experiments/README.md](experiments/ollama-experiments/README.md)
 
 <br/>
+
+## Validation
+
+### 모델 선정 — 왜 Gemma 3 4B인가
+
+게임 힌트에 맞는 모델을 고르기 위해 같은 프롬프트로 1B와 4B 모델을 비교했습니다. (2026.04)
+
+| 평가 항목 | Gemma 3 1B | **Gemma 3 4B** |
+|------|:---:|:---:|
+| 문장 수 제한 (1\~2문장) | ❌ 3\~5문장 초과 빈번 | ✅ 대체로 준수 |
+| 힌트 레벨 반영 | ❌ 레벨 차이 거의 없음 | ✅ 레벨에 따라 강도 차별화 |
+| 씬 정보 활용 | ❌ 일반적인 힌트에 그침 | ✅ 방 안의 물건 · 구조 기반 힌트 |
+| 공포 분위기 유지 | ❌ 안내원 말투 | ✅ 불길한 분위기 유지 |
+| 언어 안정성 | ❌ 영어 단어 혼입 | ⚠️ 간헐적 이물질 → 후처리로 제거 |
+
+### 응답 속도
+
+| 환경 | 힌트 1회 응답 시간 | 비고 |
+|------|:---:|------|
+| macOS · Apple Silicon | **약 1.9 \~ 3.0초** | 인형 · 와인 · 오르간 3개 씬 측정 (2026.09) |
+| Windows 저사양 (i3-1115G4 · RAM 8GB · 내장 그래픽, CPU 전용) | 약 17 \~ 27초 | 대기 중 점 애니메이션 표시, 지연 시 폴백 |
+
+> 토큰 스트리밍으로 첫 글자가 나오는 즉시 타이핑을 시작하고, 관찰 문장을 먼저 출력하는 동안 LLM 요청을 미리 보내 체감 대기 시간을 줄였습니다.  
+> 전체 실험 기록 → [experiments/ollama-experiments/](experiments/ollama-experiments/README.md)
+
+<br/>
+
+### 베타 테스트 — 피드백으로 고친 것
+
+<sub>2026.09.29 – 10.08 · 테스터 10명 (Windows 9 · macOS 1, 내장 그래픽부터 고사양 GPU까지)</sub>
+
+| 지표 | 결과 |
+|------|:---:|
+| 끝까지 클리어 | 6 / 10명 |
+| AI 힌트 사용 | 8 / 10명 |
+| AI 힌트를 기다리는 동안 몰입이 떨어졌다 (5점 척도 1\~2점 = 거의 그렇지 않다) | 7명 중 6명 |
+| AI 응답 속도가 적절하거나 빨랐다 | 7명 중 5명 |
+| AI 힌트가 일반 고정형 힌트보다 유용했다 (5점 척도 4점 이상) | 7명 중 4명 |
+| 상황과 맞지 않는 힌트를 받은 적이 있다 | 8명 중 6명 |
+
+대기 시간과 몰입 면에서는 온디바이스 LLM이 충분히 통한다는 걸 확인했고, 동시에 **힌트의 정확도**가 가장 큰 숙제라는 걸 알게 됐습니다. 베타 이후 피드백을 하나씩 반영했습니다.
+
+| 베타 피드백 | 출시 버전에서 바뀐 것 |
+|------|------|
+| "3스테이지에서 2스테이지 와인랙 힌트가 나왔다", "이미 끝낸 단계의 힌트를 또 준다" | 씬별 진행 상태를 직접 추적해 현재 단계만 힌트로 연결, 코드가 만든 **관찰 문장**으로 방금 한 행동을 먼저 짚음 |
+| "Easy인데도 힌트가 너무 추상적이다" | 설정 난이도와 힌트 레벨 연동 — Easy는 처음부터 3\~5단계의 구체적인 힌트 |
+| "같은 위치에서는 같은 힌트만 준다" | 같은 단계를 다시 물으면 내용은 같되 다른 표현으로 답하도록 개선 |
+| "점(...)이 움직일 때 로딩 중인지 몰라서 힌트를 끌 뻔했다" | 대기 문구 · 무전기 효과음 추가, 관찰 문장을 먼저 출력하는 동안 응답을 받아 이어서 타이핑 |
+| "두 번째 방의 퍼즐 개연성이 부족하다" | 와인 방 퍼즐을 단서 흐름부터 다시 설계 |
+| "AI로 무전기 인물의 캐릭터성을 살려보면 좋겠다" | 무전기 너머 조력자 캐릭터를 설정하고 인트로 · 아웃트로 대사로 이야기를 이끔 |
 
 ## Engineering Highlights
 
@@ -270,34 +356,30 @@ flowchart LR
 
 <br/>
 
+## Expansion
+
+"판단은 코드가, 문장은 AI가" 구조와 온디바이스 LLM 파이프라인은 방탈출 게임 밖에서도 쓸 수 있습니다.
+
+| 분야 | 활용 방향 |
+|------|----------|
+| 🎮 게임 산업 | 방탈출 · 포인트 앤 클릭 어드벤처 · 추리 게임 등 단서 조사와 퍼즐이 핵심인 게임의 힌트 · 가이드 시스템 |
+| 🗣 오프라인 NPC | 서버 비용이나 인터넷 연결 없이 성격과 말투를 유지하며 플레이어에게 말을 거는 NPC 대화 엔진 |
+| 🎓 교육 · 전시 | 학습자의 오답 패턴과 정체 시간을 보고 단계별 설명을 주는 교육용 퀴즈, 박물관 · 과학관의 오프라인 전시 안내 |
+
+<br/>
+
 ## Journey
 
 | 시기 | 마일스톤 |
 |------|---------|
 | 2026.03 | 기획 · 타깃 유저 설문 조사 |
 | 2026.09 | 한이음 드림업 ICT 공모전 개발보고서 · 제작설계서 제출 |
-| 2026.09 | Ollama → LLMUnity 전환, 게임 내장형 LLM 구조 완성 · 베타 테스트 |
+| 2026.09 | Ollama → LLMUnity 전환, 게임 내장형 LLM 구조 완성 |
+| 2026.09.29 – 10.08 | 베타 테스트 (테스터 10명) · 피드백 반영 시작 |
 | 2026.10 | 캡스톤 중간 발표 · 와인 방 퍼즐 재설계 |
 | 2026.11 | 캡스톤 포스터 발표 · 한/영/일 로컬라이제이션 · Steam 상점 페이지 공개 |
 | 2026.12.03 | 캡스톤 졸업 발표회 |
 | **2026.12.10** | **🎉 Steam 정식 출시** |
-
-<br/>
-
-## Play
-
-| 항목 | 요구 사항 |
-|------|----------|
-| 운영체제 | Windows 10 이상 (64bit) / macOS (Apple Silicon) |
-| 저장 공간 | 약 3GB 이상 (AI 모델 약 2.3GB 포함) |
-| 추가 설치 | 없음 — AI 모델이 게임에 내장되어 있음 |
-
-1. [Steam 상점 페이지](https://store.steampowered.com/app/4868630/)에서 게임 설치
-2. 실행 후 설정 화면에서 언어 · 힌트 난이도 선택
-3. 게임 중 `F` 키로 무전기를 열고 힌트 요청
-
-> AI 힌트는 플레이어 PC 안에서만 동작하며, 인터넷 연결 없이도 사용할 수 있습니다.  
-> 처음 힌트를 요청할 때는 모델을 불러오느라 시간이 조금 걸릴 수 있습니다.
 
 <br/>
 
