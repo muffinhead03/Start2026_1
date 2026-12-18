@@ -12,7 +12,6 @@
 
 [![Steam](https://img.shields.io/badge/Steam_상점_페이지-1B2838?style=for-the-badge&logo=steam&logoColor=white)](https://store.steampowered.com/app/4868630/)
 [![데모 영상](https://img.shields.io/badge/▶_데모_영상-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=JZrWJRSucn8)
-[![시연 가이드](https://img.shields.io/badge/🎮_시연_가이드-24292E?style=for-the-badge)](Self_demo.md)
 
 <br/>
 
@@ -61,7 +60,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 ## Story
 
-### 📦 "당신이라면 이 상자를 여시겠습니까?"
+### 📦 "절대 열지 마시오. 당신이라면 이 상자를 여시겠습니까?"
 당신은 작은 골동품 상점을 운영하고 있습니다.<br/>
 오픈 준비를 마친 어느 날, 한 손님이 오래된 상자 하나를 팔러 찾아옵니다.<br/>
 경매에서 비싸게 구했다는 묵직한 상자, 그리고 그 위에 새겨진 단 하나의 경고.<br/>
