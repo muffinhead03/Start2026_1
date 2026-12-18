@@ -215,9 +215,31 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 ## AI Hint Pipeline
 
-<div align="center">
-<img src="images/hint_pipeline.svg" alt="AI 힌트 파이프라인: 힌트 요청 → HintEngine → 난이도 보정 → PromptBuilder → Gemma 3 4B → 무전기 출력, 실패 시 폴백 힌트" width="100%"/>
-</div>
+플레이어가 무전기로 힌트를 요청하면, 아래 흐름이 모두 플레이어 PC 안에서 처리됩니다. 외부 서버, 인터넷 연결, API 비용이 필요 없습니다.
+
+```mermaid
+flowchart LR
+    A["📻 힌트 요청<br/>F키 · 씬당 10회"] --> B["🎚 HintEngine<br/>5개 지표로<br/>레벨 1~5 결정"]
+    B --> C["⚙️ 난이도 보정<br/>Easy · Medium · Hard"]
+    C --> D["🧩 PromptBuilder<br/>씬 정보 + 플레이어 상태<br/>+ 게임 언어"]
+    D --> E["🤖 Gemma 3 4B<br/>게임 내장 LLM"]
+    E --> F["💬 무전기 출력<br/>관찰 문장 + 힌트 1~2문장"]
+    E -. 로드 실패 · 응답 지연 .-> G["🛟 폴백<br/>레벨별 고정 힌트"]
+    G --> F
+
+    classDef step fill:#1f1f1f,stroke:#8b0000,stroke-width:1.5px,color:#f2f2f2
+    classDef ai fill:#8b0000,stroke:#ff6b6b,stroke-width:2px,color:#ffffff
+    classDef fb fill:#2b2b2b,stroke:#777,stroke-dasharray:4 3,color:#cccccc
+    class A,B,C,D,F step
+    class E ai
+    class G fb
+```
+
+| 단계 | 담당 | 하는 일 |
+|------|------|--------|
+| 판단 | `HintEngine` (코드) | 플레이어 상태를 점수로 계산해 힌트 수위(레벨 1\~5)를 결정 |
+| 조립 | `PromptBuilder` (코드) | 정답은 빼고, 씬 정보 · 레벨 · 게임 언어로 프롬프트를 구성 |
+| 표현 | Gemma 3 4B (AI) | 결정된 수위에 맞춰 1\~2문장의 자연스러운 힌트를 생성 |
 
 <br/>
 
