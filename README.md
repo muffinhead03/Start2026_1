@@ -2,7 +2,7 @@
 
 <br/>
 
-<img src="images/game_logo.png" alt="Do Not Open The Box 로고" width="560"/>
+<img src="images/game_logo.png" alt="Do Not Open The Box 로고" width="460"/>
 
 # Do Not Open The Box
 
@@ -40,7 +40,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 ## Story
 
-### 📦 "당신이라면 이 상자를 여시겠습니까?"
+### 📦 "절대 열지 마시오. 당신이라면 이 상자를 여시겠습니까?"
 당신은 작은 골동품 상점을 운영하고 있습니다.<br/>
 오픈 준비를 마친 어느 날, 한 손님이 오래된 상자 하나를 팔러 찾아옵니다.<br/>
 경매에서 비싸게 구했다는 묵직한 상자, 그리고 그 위에 새겨진 단 하나의 경고.<br/>
@@ -84,7 +84,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 > **"판단은 코드가, 문장은 AI가"**
 
-힌트를 얼마나 직접적으로 줄지는 `HintEngine`이 플레이어 상태를 점수로 계산해 결정하고, LLM은 그 결정과 씬 정보를 받아 1~2문장의 힌트로 옮기기만 합니다. 정답 정보는 LLM에 넘기지 않아 스포일러를 막고, 꼭 전달돼야 하는 "관찰 문장"은 코드가 직접 만듭니다.
+힌트를 얼마나 직접적으로 줄지는 `HintEngine`이 플레이어 상태를 점수로 계산해 결정하고, LLM은 그 결정과 씬 정보를 받아 1\~2문장의 힌트로 옮기기만 합니다. 정답 정보는 LLM에 넘기지 않아 스포일러를 막고, 꼭 전달돼야 하는 "관찰 문장"은 코드가 직접 만듭니다.
 
 ```
 플레이어 행동 기록 → HintEngine 레벨 판단(1~5) → 프롬프트 조립 → 내장 LLM 문장 생성 → 무전기로 출력
@@ -99,9 +99,9 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 | 기능 | 설명 |
 |------|------|
 | 📻 무전기 힌트 | `F` 키로 무전기를 열고 힌트를 요청합니다. 씬당 10회, 게임을 다시 켜면 초기화됩니다. |
-| 🎚 5단계 적응형 힌트 | 힌트 이력 · 요청 방식 · 정체 시간 · 진행률 · 반복 조사 5가지 지표로 힌트 수위를 1~5단계로 조절합니다. 오래 막힐수록 더 구체적인 힌트가 나옵니다. |
+| 🎚 5단계 적응형 힌트 | 힌트 이력 · 요청 방식 · 정체 시간 · 진행률 · 반복 조사 5가지 지표로 힌트 수위를 1\~5단계로 조절합니다. 오래 막힐수록 더 구체적인 힌트가 나옵니다. |
 | 👀 관찰 문장 + AI 힌트 | "곰 인형을 한 번 던져봤지"처럼 플레이어가 방금 한 행동을 코드가 먼저 짚고, 이어서 LLM이 다음 방향을 제시합니다. 같은 단계를 다시 물으면 내용은 같되 다른 표현으로 답합니다. |
-| ⚙️ 난이도 연동 | 설정 화면의 Easy(3~5단계) · Medium(1~5단계) · Hard(1~3단계)에 따라 힌트 범위가 달라집니다. |
+| ⚙️ 난이도 연동 | 설정 화면의 Easy(3\~5단계) · Medium(1\~5단계) · Hard(1\~3단계)에 따라 힌트 범위가 달라집니다. |
 | 🌐 3개 언어 | 게임 UI와 AI 힌트 모두 한국어 · 영어 · 일본어로 출력됩니다. 게임 언어를 바꾸면 힌트 언어도 따라 바뀝니다. |
 | 🛟 폴백 힌트 | LLM 로드에 실패하거나 응답이 늦으면(첫 글자 30초 / 글자 사이 10초 초과) 현재 단계 · 레벨에 맞는 고정 힌트로 대신합니다. 어떤 PC에서도 힌트가 끊기지 않습니다. |
 | 🧩 3개의 방, 서로 다른 퍼즐 | 인형 방 · 와인 방 · 오르간 방. 레이캐스트 기반 상호작용과 인벤토리로 단서를 모으고 퍼즐을 풀어 다음 방으로 나아갑니다. |
@@ -121,49 +121,54 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 | 인형 방 | 와인 방 | 오르간 방 |
 |:---:|:---:|:---:|
 | <img src="images/dollScene_play.png" alt="인형 방" width="270"/> | <img src="images/Wine_Play.png" alt="와인 방" width="270"/> | <img src="images/Organ_Play.png" alt="오르간 방" width="270"/> |
-| 주인을 잃은 장난감들이 흩어진 방 | 와인병이 늘어선 오래된 바 | 계단 사이에 홀로 놓인 낡은 오르간 |
+| 주인을 잃은 장난감들이 흩어진 방 | 와인병과 술장이 늘어선 오래된 바 | 계단 사이에 홀로 놓인 낡은 오르간 |
 
 </div>
 
-### 데모 영상
+## Demo
 
-[![데모 영상](https://img.shields.io/badge/▶_YouTube에서_보기-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=JZrWJRSucn8)
+<div align="center">
+
+<a href="https://www.youtube.com/watch?v=JZrWJRSucn8"><img src="https://img.youtube.com/vi/JZrWJRSucn8/hqdefault.jpg" alt="데모 영상 보기" width="640"/></a>
+
+▶ 이미지를 누르면 YouTube에서 데모 영상이 재생됩니다.
+
+</div>
 
 <br/>
 
 ## AI Hint Pipeline
 
-![시스템 구조](images/system_architecture.png)
+플레이어가 무전기로 힌트를 요청하면, 아래 흐름이 모두 플레이어 PC 안에서 처리됩니다. 외부 서버, 인터넷 연결, API 비용이 필요 없습니다.
 
 ```mermaid
-flowchart TD
-    A["F키 → 무전기 UI 활성화\n씬당 10회 사용 가능"]
-    C["플레이어 위치\n현재 방 · 근처 오브젝트"]
-    D["인벤토리\n소지 아이템 목록"]
-    E["씬 상태\n완료한 퍼즐 단계 · 최근 행동"]
-    F["HintEngine\n힌트 이력 35% · 요청방식 25% · 정체 20%\n진행률 15% · 반복조사 5%\n→ hintLevel 1~5 결정"]
-    S["설정 난이도 보정\nEasy 3~5 · Medium 1~5 · Hard 1~3"]
-    G["PromptBuilder\n씬 컨텍스트 + 플레이어 상태 + 게임 언어 → 프롬프트 조립"]
-    H["내장 LLM (Gemma 3 4B · LLMUnity)\n게임 프로세스 안에서 추론\n외부 서버 없음 · API 비용 없음"]
-    O["관찰 문장 (코드 생성)\n예: 곰 인형을 한 번 던져봤지"]
-    FB["Fallback\nLLM 로드 실패 · 응답 지연 시\n레벨별 고정 힌트"]
-    I["무전기 UI에 힌트 출력\n관찰 문장 + 1~2문장 힌트 (한/영/일)"]
+flowchart LR
+    A["📻 힌트 요청<br/>F키 · 씬당 10회"] --> B["🎚 HintEngine<br/>5개 지표로<br/>레벨 1~5 결정"]
+    B --> C["⚙️ 난이도 보정<br/>Easy · Medium · Hard"]
+    C --> D["🧩 PromptBuilder<br/>씬 정보 + 플레이어 상태<br/>+ 게임 언어"]
+    D --> E["🤖 Gemma 3 4B<br/>게임 내장 LLM"]
+    E --> F["💬 무전기 출력<br/>관찰 문장 + 힌트 1~2문장"]
+    E -. 로드 실패 · 응답 지연 .-> G["🛟 폴백<br/>레벨별 고정 힌트"]
+    G --> F
 
-    A --> F
-    C --> F
-    D --> F
-    E --> F
-    F --> S
-    S --> G
-    G --> H
-    E --> O
-    O --> I
-    H --> I
-    H -. 실패 · 지연 .-> FB
-    FB --> I
+    classDef step fill:#1f1f1f,stroke:#8b0000,stroke-width:1.5px,color:#f2f2f2
+    classDef ai fill:#8b0000,stroke:#ff6b6b,stroke-width:2px,color:#ffffff
+    classDef fb fill:#2b2b2b,stroke:#777,stroke-dasharray:4 3,color:#cccccc
+    class A,B,C,D,F step
+    class E ai
+    class G fb
 ```
 
-### 힌트 레벨 결정 로직
+| 단계 | 담당 | 하는 일 |
+|------|------|--------|
+| 판단 | `HintEngine` (코드) | 플레이어 상태를 점수로 계산해 힌트 수위(레벨 1\~5)를 결정 |
+| 조립 | `PromptBuilder` (코드) | 정답은 빼고, 씬 정보 · 레벨 · 게임 언어로 프롬프트를 구성 |
+| 표현 | Gemma 3 4B (AI) | 결정된 수위에 맞춰 1\~2문장의 자연스러운 힌트를 생성 |
+
+<details>
+<summary><b>힌트 레벨 결정 로직 자세히 보기</b></summary>
+
+<br/>
 
 `HintEngine`이 플레이어 상태(`PlayerState`)를 5가지 지표로 분석해 가중합산 점수를 계산하고, 점수 구간에 따라 `hintLevel 1~5`를 결정합니다.
 
@@ -175,15 +180,17 @@ flowchart TD
 | 진행률 (완료 단계 / 전체 단계) | **15%** | 남은 퍼즐 단계 비율 |
 | 반복 조사 횟수 | **5%** | 같은 오브젝트를 3회 이상 반복 조사 |
 
-| 점수 | 0 ~ 2 미만 | 2 ~ 3 미만 | 3 ~ 4 미만 | 4 ~ 5 미만 | 5 이상 |
+| 점수 | 0 \~ 2 미만 | 2 \~ 3 미만 | 3 \~ 4 미만 | 4 \~ 5 미만 | 5 이상 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 힌트 레벨 | Level 1 (가장 간접적) | Level 2 | Level 3 | Level 4 | Level 5 (가장 직접적) |
 
 | 설정 난이도 | 힌트 레벨 범위 | 설명 |
 |:--------:|:--------:|------|
-| Easy | 3 ~ 5 | 첫 힌트부터 물건 이름을 분명하게 알려줌 |
-| Medium (기본) | 1 ~ 5 | 점수에 따라 전 구간 사용 |
-| Hard | 1 ~ 3 | 행동 · 정답 단계(4~5)는 끝까지 보여주지 않음 |
+| Easy | 3 \~ 5 | 첫 힌트부터 물건 이름을 분명하게 알려줌 |
+| Medium (기본) | 1 \~ 5 | 점수에 따라 전 구간 사용 |
+| Hard | 1 \~ 3 | 행동 · 정답 단계(4\~5)는 끝까지 보여주지 않음 |
+
+</details>
 
 > 모델 선정 과정 및 실험 결과 → [experiments/ollama-experiments/README.md](experiments/ollama-experiments/README.md)
 
