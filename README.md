@@ -41,7 +41,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 <div align="center">
 
-<a href="https://store.steampowered.com/app/4868630/"><img src="https://cdn.akamai.steamstatic.com/steam/apps/4868630/header.jpg" alt="Do Not Open The Box Steam" width="560"/></a>
+<a href="https://store.steampowered.com/app/4868630/"><img src="images/steam_banner.jpg" alt="Do Not Open The Box - Steam 상점 페이지" width="820"/></a>
 
 ### 🎉 2026.12.10 Steam 정식 출시
 
