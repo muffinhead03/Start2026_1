@@ -114,7 +114,7 @@ An on-device LLM reads how stuck you are and hints just enough — no server, no
 
 | 게임 플레이 | AI 힌트 UI | 방 내부 |
 |:-----------:|:----------:|:--------------:|
-| ![gameplay](images/game_play.png) | ![hint_ui](images/game_hint_ui.png) | ![room](images/game_room.png) |
+| ![gameplay](images/dollScene_play.png) | ![hint_ui](images/HintAI_UI.png) | ![room](images/Organ_Play.png) |
 | 1인칭으로 방을 탐색하며 단서를 수집합니다. | 무전기를 열면 남은 힌트 횟수와 함께 힌트를 요청할 수 있습니다. | 주인을 잃은 물건들로 가득한 방에서 퍼즐을 풉니다. |
 
 </div>
